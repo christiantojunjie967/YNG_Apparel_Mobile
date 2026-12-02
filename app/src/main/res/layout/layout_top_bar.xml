@@ -6,7 +6,7 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:paddingHorizontal="20dp"
-    android:background="#FFFFFF"
+    android:background="#000000"
     android:elevation="4dp">
 
     <!-- Brand Name -->
@@ -17,29 +17,28 @@
         android:text="YNG APPAREL"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:textColor="#171717" />
+        android:textColor="#FFFFFF" />
 
-    <!-- Search Button -->
-    <TextView
-        android:id="@+id/btn_search"
-        android:layout_width="48dp"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="⌕"
-        android:textSize="28sp"
-        android:textColor="#171717"
+    <ImageView
+        android:id="@+id/btn_top_wishlist"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/heart"
+        android:tint="#FFFFFF"
+        android:contentDescription="Wishlist"
         android:clickable="true"
-        android:focusable="true" />
+        android:focusable="true"
+        android:layout_marginRight="10dp"/>
 
     <!-- Shopping Bag -->
-    <TextView
+    <ImageView
         android:id="@+id/btn_top_cart"
-        android:layout_width="48dp"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="♧"
-        android:textSize="24sp"
-        android:textColor="#171717"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/ic_shopping_bag"
+        android:tint="#FFFFFF"
+        android:contentDescription="Shopping Bag"
+        android:layout_marginLeft="5dp"
         android:clickable="true"
         android:focusable="true" />
 

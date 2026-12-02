@@ -8,19 +8,43 @@
     android:background="#FFFFFF"
     android:elevation="8dp">
 
-    <TextView
-        android:id="@+id/nav_home"
-        style="@style/BottomNavItem"
-        android:text="⌂\nHome" />
+    <!-- Home -->
+    <ImageView
+        android:id="@+id/btn_bottom_home"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:padding="18dp"
+        android:src="@drawable/home"
+        android:tint="#000000"
+        android:contentDescription="Home"
+        android:clickable="true"
+        android:focusable="true" />
 
-    <TextView
-        android:id="@+id/nav_products"
-        style="@style/BottomNavItem"
-        android:text="▦\nSearch" />
+    <!-- Search -->
+    <ImageView
+        android:id="@+id/btn_bottom_search"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:padding="18dp"
+        android:src="@drawable/ic_search"
+        android:tint="#000000"
+        android:contentDescription="Search"
+        android:clickable="true"
+        android:focusable="true" />
 
-    <TextView
-        android:id="@+id/nav_profile"
-        style="@style/BottomNavItem"
-        android:text="♙\nProfile" />
+    <!-- Account -->
+    <ImageView
+        android:id="@+id/btn_bottom_account"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:padding="18dp"
+        android:src="@drawable/user"
+        android:tint="#000000"
+        android:contentDescription="Account"
+        android:clickable="true"
+        android:focusable="true" />
 
 </LinearLayout>
