@@ -3,14 +3,22 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#F8F8F8">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Welcome to YNG Apparel!"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+    <!-- TOP BAR -->
+    <include
+        layout="@layout/layout_top_bar" />
+
+    <!-- FRAGMENT CONTAINER -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- BOTTOM NAVIGATION -->
+    <include
+        layout="@layout/layout_bottom_navigation" />
 
 </LinearLayout>

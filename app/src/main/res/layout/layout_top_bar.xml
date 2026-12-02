@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="20dp"
+    android:background="#FFFFFF"
+    android:elevation="4dp">
+
+    <!-- Brand Name -->
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="YNG APPAREL"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#171717" />
+
+    <!-- Search Button -->
+    <TextView
+        android:id="@+id/btn_search"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="⌕"
+        android:textSize="28sp"
+        android:textColor="#171717"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- Shopping Bag -->
+    <TextView
+        android:id="@+id/btn_top_cart"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="♧"
+        android:textSize="24sp"
+        android:textColor="#171717"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>
