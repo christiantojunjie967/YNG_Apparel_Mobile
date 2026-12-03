@@ -1,109 +1,73 @@
 package com.example.yng_apparel;
 
 import android.os.Bundle;
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
-import com.example.yng_apparel.fragments.HomeFragment;
-import com.example.yng_apparel.fragments.ProductsFragment;
-import com.example.yng_apparel.fragments.ProfileFragment;
+import com.example.yng_apparel.databinding.ActivityMainBinding;
+import com.example.yng_apparel.ui.account.AccountFragment;
+import com.example.yng_apparel.ui.home.HomeFragment;
+import com.example.yng_apparel.ui.search.SearchFragment;
 
-public class MainActivity extends FragmentActivity {
-
-    ImageView home, search, account, categoriesButton;
-
-    private final int ACTIVE_COLOR = Color.parseColor("#FF8C00");
-    private final int INACTIVE_COLOR = Color.parseColor("#808080");
+public class MainActivity extends AppCompatActivity {
+    private static final String TAG_HOME = "home";
+    private static final String TAG_SEARCH = "search";
+    private static final String TAG_ACCOUNT = "account";
+    private static final String[] ALL_TAGS = {TAG_HOME, TAG_SEARCH, TAG_ACCOUNT};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        // Bottom navigation
-        home = findViewById(R.id.btn_bottom_home);
-        search = findViewById(R.id.btn_bottom_search);
-        account = findViewById(R.id.btn_bottom_account);
+        // Konten digambar sampai ke bawah status bar (hero hitam menyatu dengan status bar).
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
-        // Top bar category button
-        categoriesButton = findViewById(R.id.btn_top_sidebar);
+        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        // Open Home by default
-        if (savedInstanceState == null) {
-            loadFragment(new HomeFragment());
-            updateNavigation(home);
-        }
+        if (savedInstanceState == null) addTabFragments();
 
-        // Home navigation
-        home.setOnClickListener(v -> {
-            loadFragment(new HomeFragment());
-            updateNavigation(home);
+        binding.bottomNav.setOnItemSelectedListener(item -> {
+            showTab(tagFor(item.getItemId()));
+            return true;
         });
-
-        // Products navigation
-        search.setOnClickListener(v -> {
-            loadFragment(new ProductsFragment());
-            updateNavigation(search);
-        });
-
-        // Profile navigation
-        account.setOnClickListener(v -> {
-            loadFragment(new ProfileFragment());
-            updateNavigation(account);
-        });
-
-        // Category popup
-        categoriesButton.setOnClickListener(v -> openCategories());
     }
 
-    private void openCategories() {
+    // Ketiga tab dibuat sekali lalu disembunyikan/ditampilkan, jadi hasil pencarian tidak hilang saat pindah tab.
+    private void addTabFragments() {
+        Fragment search = new SearchFragment();
+        Fragment account = new AccountFragment();
 
-        Fragment currentFragment = getSupportFragmentManager()
-                .findFragmentById(R.id.fragment_container);
-
-        if (currentFragment instanceof ProductsFragment) {
-
-            ((ProductsFragment) currentFragment)
-                    .openCategoryPopup(categoriesButton);
-
-        } else {
-
-            ProductsFragment productsFragment = new ProductsFragment();
-
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.fragment_container, productsFragment)
-                    .runOnCommit(() -> {
-                        updateNavigation(search);
-                        productsFragment.openCategoryPopup(categoriesButton);
-                    })
-                    .commit();
-        }
-    }
-
-    // Change icon colors
-    private void updateNavigation(ImageView selectedIcon) {
-
-        home.setImageTintList(ColorStateList.valueOf(INACTIVE_COLOR));
-        search.setImageTintList(ColorStateList.valueOf(INACTIVE_COLOR));
-        account.setImageTintList(ColorStateList.valueOf(INACTIVE_COLOR));
-
-        selectedIcon.setImageTintList(
-                ColorStateList.valueOf(ACTIVE_COLOR)
-        );
-    }
-
-    // Switch fragments
-    private void loadFragment(Fragment fragment) {
-
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, fragment)
+        getSupportFragmentManager().beginTransaction()
+                .setReorderingAllowed(true)
+                .add(R.id.fragment_container, new HomeFragment(), TAG_HOME)
+                .add(R.id.fragment_container, search, TAG_SEARCH)
+                .hide(search)
+                .add(R.id.fragment_container, account, TAG_ACCOUNT)
+                .hide(account)
                 .commit();
+    }
+
+    private void showTab(String tagToShow) {
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction().setReorderingAllowed(true);
+
+        for (String tag : ALL_TAGS) {
+            Fragment fragment = fragmentManager.findFragmentByTag(tag);
+            if (fragment == null) continue;
+            if (tag.equals(tagToShow)) transaction.show(fragment);
+            else transaction.hide(fragment);
+        }
+        transaction.commit();
+    }
+
+    private String tagFor(int menuItemId) {
+        if (menuItemId == R.id.nav_search) return TAG_SEARCH;
+        if (menuItemId == R.id.nav_account) return TAG_ACCOUNT;
+        return TAG_HOME;
     }
 }
