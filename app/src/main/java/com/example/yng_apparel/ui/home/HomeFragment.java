@@ -39,6 +39,7 @@ public class HomeFragment extends TabFragment {
         setupImages();
         setupCategoryRow();
         setupSnapScroll();
+        setupSidebar();
         WindowInsetsUtil.doOnStatusBarInset(view, this::applyTopInset);
     }
 
@@ -83,14 +84,44 @@ public class HomeFragment extends TabFragment {
     }
 
     private void applyTopInset(int statusBarHeight) {
-        if (binding == null) return;
-        binding.topBar.setPadding(binding.topBar.getPaddingLeft(), statusBarHeight,
-                binding.topBar.getPaddingRight(), 0);
 
-        // Section 2 harus mulai tepat di bawah top bar (status bar + tinggi konten top bar).
-        int topBarHeight = statusBarHeight
-                + getResources().getDimensionPixelSize(R.dimen.top_bar_content_height);
-        binding.section.setPadding(0, topBarHeight, 0, 0);
+        if (binding == null) return;
+
+        View topBar = binding.topBar.getRoot();
+
+        topBar.setPadding(
+                topBar.getPaddingLeft(),
+                statusBarHeight,
+                topBar.getPaddingRight(),
+                topBar.getPaddingBottom()
+        );
+    }
+
+    private void setupSidebar() {
+
+        binding.sidebar.getRoot().setVisibility(View.GONE);
+
+        binding.topBar.btnTopSidebar.setOnClickListener(v -> {
+
+            binding.sidebar.getRoot().setVisibility(View.VISIBLE);
+
+        });
+
+        binding.sidebar.categoryAll.setOnClickListener(v -> {
+            binding.sidebar.getRoot().setVisibility(View.GONE);
+        });
+
+        binding.sidebar.categoryTshirt.setOnClickListener(v -> {
+            binding.sidebar.getRoot().setVisibility(View.GONE);
+        });
+
+        binding.sidebar.categoryHoodie.setOnClickListener(v -> {
+            binding.sidebar.getRoot().setVisibility(View.GONE);
+        });
+
+        binding.sidebar.categoryPants.setOnClickListener(v -> {
+            binding.sidebar.getRoot().setVisibility(View.GONE);
+        });
     }
 
     @Override
