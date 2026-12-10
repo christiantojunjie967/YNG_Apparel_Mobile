@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="20dp"
+    android:background="#000000"
+    android:elevation="4dp">
+
+    <ImageView
+        android:id="@+id/btn_top_sidebar"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/menu"
+        android:tint="#FFFFFF"
+        android:contentDescription="sidebar"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- Brand Name -->
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="YNG APPAREL"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginLeft="15dp"/>
+
+    <ImageView
+        android:id="@+id/btn_top_wishlist"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/heart"
+        android:tint="#FFFFFF"
+        android:contentDescription="Wishlist"
+        android:clickable="true"
+        android:focusable="true"
+        android:layout_marginRight="10dp"/>
+
+    <!-- Shopping Bag -->
+    <ImageView
+        android:id="@+id/btn_top_cart"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/ic_shopping_bag"
+        android:tint="#FFFFFF"
+        android:contentDescription="Shopping Bag"
+        android:layout_marginLeft="5dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

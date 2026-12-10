@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single source of truth untuk semua warna. Jangan tulis hex di file lain. -->
+<resources>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ink">#141414</color>
+    <color name="accent">#E4572B</color>
+    <color name="muted">#6B6F6C</color>
+    <color name="placeholder">#9AA09C</color>
+    <color name="border">#DDE2DA</color>
+    <color name="surface">#F2F4EF</color>
+    <color name="banner">#161616</color>
+    <color name="overlay_dark">#73000000</color>
+    <color name="overlay_light">#59000000</color>
+
+    <!-- warna cadangan tile kategori dan kotak produk selama gambar belum ada -->
+    <color name="tile_tshirt">#1D1D1D</color>
+    <color name="tile_perfumes">#C8642A</color>
+    <color name="tile_pants">#2B2B2B</color>
+    <color name="tile_jacket">#3B3B3B</color>
+    <color name="tile_accessories">#5A4A3A</color>
+</resources>

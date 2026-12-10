@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YNG Apparel</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_account">Account</string>
+
+    <string name="logo_text">YNGAPPAREL</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_search">Cari</string>
+    <string name="cd_wishlist">Wishlist</string>
+    <string name="cd_bag">Tas belanja</string>
+    <string name="cd_scroll_hint">Lihat koleksi</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_clear">Hapus teks</string>
+
+    <string name="category_title">CATEGORY</string>
+    <string name="collection_small">New arrivals</string>
+    <string name="collection_title">Capsule Collection 2026</string>
+    <string name="collection_button">Lihat koleksi</string>
+
+    <string name="search_hint">Cari produk…</string>
+    <string name="search_random_title">FOR YOU</string>
+    <string name="search_results_title">RESULTS (%1$d)</string>
+    <string name="search_empty">Tidak ada hasil untuk “%1$s”.</string>
+
+    <string name="account_name">Nama</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keranjang -->
+    <string name="cart_title">Keranjang</string>
+    <string name="cart_empty">Keranjang masih kosong.</string>
+    <string name="cart_checkout">Checkout</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_qty_label">x%1$d</string>
+    <string name="cart_minus">−</string>
+    <string name="cart_plus">+</string>
+    <string name="cart_cd_remove">Hapus dari keranjang</string>
+
+    <!-- Wishlist -->
+    <string name="wishlist_title">Wishlist</string>
+    <string name="wishlist_empty">Belum ada produk favorit. Tekan ♥ di halaman produk.</string>
+
+    <!-- Detail produk -->
+    <string name="detail_title">Detail Produk</string>
+    <string name="detail_buy">Beli</string>
+    <string name="detail_cd_wishlist">Favorit</string>
+    <string name="detail_cd_add_cart">Tambah ke keranjang</string>
+    <string name="detail_added_wishlist">Ditambahkan ke wishlist</string>
+    <string name="detail_removed_wishlist">Dihapus dari wishlist</string>
+    <string name="detail_added_cart">Ditambahkan ke keranjang</string>
+
+    <!-- Checkout dan pembayaran -->
+    <string name="checkout_title">Checkout</string>
+    <string name="checkout_pay">Bayar</string>
+    <string name="payment_title">Pembayaran QRIS</string>
+    <string name="payment_scan_hint">Scan QRIS di bawah dengan e-wallet atau mobile banking apa pun.</string>
+    <string name="payment_qris_placeholder">Gambar QRIS belum dipasang</string>
+    <string name="payment_done">Saya sudah bayar</string>
+    <string name="payment_done_toast">Terima kasih! Pesanan diterima.</string>
+
+    <!-- Personal information -->
+    <string name="profile_personal_title">Personal Information</string>
+    <string name="profile_name">Nama</string>
+    <string name="profile_name_hint">Nama lengkap</string>
+    <string name="profile_birth">Tanggal lahir</string>
+    <string name="profile_birth_hint">Pilih tanggal</string>
+    <string name="profile_gender">Gender</string>
+    <string name="profile_gender_male">Pria</string>
+    <string name="profile_gender_female">Wanita</string>
+    <string name="profile_gender_other">Lainnya</string>
+    <string name="profile_save">Simpan</string>
+    <string name="profile_saved">Tersimpan</string>
+
+    <!-- Alamat -->
+    <string name="address_title">My Addresses</string>
+    <string name="address_province">Provinsi</string>
+    <string name="address_province_hint">Contoh: Jawa Barat</string>
+    <string name="address_area">Daerah / Kota</string>
+    <string name="address_area_hint">Contoh: Bandung</string>
+    <string name="address_detail">Alamat lengkap</string>
+    <string name="address_detail_hint">Nama jalan, nomor rumah, RT/RW, patokan</string>
+
+    <!-- Metode pembayaran -->
+    <string name="paymentmethod_title">Payment Methods</string>
+    <string name="paymentmethod_qris_name">QRIS</string>
+    <string name="paymentmethod_qris_desc">Bayar dengan scan QR lewat e-wallet atau mobile banking apa pun.</string>
+
+    <!-- Help center (teks contoh, ganti sesuai kebijakan toko) -->
+    <string name="help_title">Help Center</string>
+    <string name="help_faq_title">Pertanyaan umum</string>
+    <string name="help_contact_title">Masih butuh bantuan?</string>
+    <string name="help_contact_button">Hubungi kami lewat email</string>
+    <string name="help_email">support@yng-apparel.example</string>
+    <string name="help_email_subject">Bantuan YNG Apparel</string>
+    <string name="help_no_mail_app">Aplikasi email tidak ditemukan</string>
+    <string-array name="help_questions">
+        <item>Berapa lama pengiriman?</item>
+        <item>Metode pembayaran apa yang tersedia?</item>
+        <item>Bagaimana cara menukar atau mengembalikan barang?</item>
+        <item>Bagaimana cara mengubah alamat pengiriman?</item>
+    </string-array>
+    <string-array name="help_answers">
+        <item>Pesanan dikirim dalam 1 sampai 2 hari kerja. Lama tiba tergantung alamat dan ekspedisi.</item>
+        <item>Saat ini pembayaran memakai QRIS. Scan lewat e-wallet atau mobile banking apa pun.</item>
+        <item>Hubungi kami maksimal 7 hari setelah barang diterima. Barang harus belum dipakai.</item>
+        <item>Buka Account, pilih My Addresses, ubah alamatnya, lalu tekan Simpan.</item>
+    </string-array>
+
+    <!-- Account -->
+    <string name="account_sidebar_soon">Menu belum tersedia di halaman ini</string>
+    <string name="account_logout_soon">Fitur logout belum tersedia</string>
+</resources>
