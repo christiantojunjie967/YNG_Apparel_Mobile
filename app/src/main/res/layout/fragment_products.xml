@@ -6,10 +6,6 @@
     android:orientation="horizontal"
     android:background="#FFFFFF">
 
-    <!-- Category Sidebar -->
-    <include
-        layout="@layout/layout_sidebar"/>
-
     <!-- Product Display -->
     <LinearLayout
         android:layout_width="0dp"

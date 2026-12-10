@@ -42,7 +42,6 @@ public class HomeFragment extends TabFragment {
         setupCategoryRow();
         setupCollectionButton();
         setupSnapScroll();
-        setupTopBarAndSidebar();
         WindowInsetsUtil.doOnStatusBarInset(view, this::applyTopInset);
     }
 
@@ -107,22 +106,6 @@ public class HomeFragment extends TabFragment {
         binding.topBar.getRoot().post(() -> {
             if (binding != null && lastPageHeight > 0) applyPageHeight(lastPageHeight);
         });
-    }
-
-    private void setupTopBarAndSidebar() {
-        View sidebar = binding.sidebar.getRoot();
-        sidebar.setVisibility(View.GONE);
-        bindTopBar(binding.topBar, () -> sidebar.setVisibility(View.VISIBLE));
-
-        View[] sidebarItems = {
-                binding.sidebar.categoryAll,
-                binding.sidebar.categoryTshirt,
-                binding.sidebar.categoryHoodie,
-                binding.sidebar.categoryPants
-        };
-        for (View item : sidebarItems) {
-            item.setOnClickListener(v -> sidebar.setVisibility(View.GONE));
-        }
     }
 
     @Override

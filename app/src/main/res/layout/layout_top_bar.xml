@@ -10,16 +10,6 @@
     android:background="#000000"
     android:elevation="4dp">
 
-    <ImageView
-        android:id="@+id/btn_top_sidebar"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:src="@drawable/menu"
-        android:tint="#FFFFFF"
-        android:contentDescription="sidebar"
-        android:clickable="true"
-        android:focusable="true" />
-
     <!-- Brand Name -->
     <TextView
         android:layout_width="0dp"

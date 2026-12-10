@@ -38,7 +38,6 @@ public abstract class TabFragment extends Fragment {
 
     /** Menghubungkan tombol di top bar. Menu (hamburger) beda per tab, jadi dikirim dari luar. */
     protected void bindTopBar(LayoutTopBarBinding bar, Runnable onMenuClick) {
-        bar.btnTopSidebar.setOnClickListener(v -> onMenuClick.run());
         bar.btnTopWishlist.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), WishlistActivity.class)));
         bar.btnTopCart.setOnClickListener(v ->

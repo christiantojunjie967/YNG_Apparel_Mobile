@@ -112,12 +112,4 @@
         </LinearLayout>
     </com.example.yng_apparel.ui.view.SnapScrollView>
 
-    <include
-        android:id="@+id/sidebar"
-        layout="@layout/layout_sidebar"
-        android:layout_width="120dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:visibility="gone" />
-
 </FrameLayout>
