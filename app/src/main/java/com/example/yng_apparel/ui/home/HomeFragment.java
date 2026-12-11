@@ -62,7 +62,9 @@ public class HomeFragment extends TabFragment {
 
         binding.categoryRow.setLayoutManager(
                 new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-        binding.categoryRow.setAdapter(new CategoryAdapter(CategoryRepository.getAll(), tileWidth));
+        binding.categoryRow.setAdapter(
+                new CategoryAdapter(CategoryRepository.getAll(requireContext()), tileWidth)
+        );
 
         categoryScroller = new PingPongScroller(binding.categoryRow,
                 getResources().getDimensionPixelSize(R.dimen.shop_scroll_step));

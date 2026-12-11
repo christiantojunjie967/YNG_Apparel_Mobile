@@ -8,6 +8,11 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
+import com.example.yng_apparel.data.DatabaseHelper;
+import android.database.Cursor;
+
 import com.example.yng_apparel.databinding.ActivityMainBinding;
 import com.example.yng_apparel.ui.account.AccountFragment;
 import com.example.yng_apparel.ui.common.TabNavigator;
@@ -37,6 +42,23 @@ public class MainActivity extends AppCompatActivity implements TabNavigator {
             showTab(tagFor(item.getItemId()));
             return true;
         });
+
+        DatabaseHelper databaseHelper = new DatabaseHelper(this);
+        databaseHelper.getWritableDatabase();
+        SQLiteDatabase db = databaseHelper.getWritableDatabase();
+
+        Log.d("YNG_DATABASE", "Open: " + db.isOpen());
+
+        Cursor cursor = db.rawQuery(
+                "SELECT name FROM sqlite_master WHERE type='table'",
+                null
+        );
+
+        while (cursor.moveToNext()) {
+            Log.d("YNG_DATABASE", "TABLE: " + cursor.getString(0));
+        }
+
+        cursor.close();
     }
 
     @Override

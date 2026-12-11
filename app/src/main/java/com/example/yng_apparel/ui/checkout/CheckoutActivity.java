@@ -72,7 +72,7 @@ public class CheckoutActivity extends ScreenActivity {
 
     private List<CartLine> loadLines(@Nullable String buyNowId) {
         if (buyNowId == null) return CartRepository.getLines(this);
-        Product product = ProductRepository.getById(buyNowId);
+        Product product = ProductRepository.getById(this, buyNowId);
         if (product == null) return new ArrayList<>();
         return Collections.singletonList(new CartLine(product, 1));
     }

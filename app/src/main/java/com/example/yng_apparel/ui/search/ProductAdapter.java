@@ -53,7 +53,12 @@ public class ProductAdapter extends ListAdapter<Product, ProductAdapter.ViewHold
 
         ProductThumb.bind(product, binding.thumb, binding.thumbImage, binding.thumbPlaceholder);
         binding.name.setText(product.getName());
-        binding.category.setText(CategoryRepository.getById(product.getCategoryId()).getLabel());
+        binding.category.setText(
+                CategoryRepository.getById(
+                        binding.getRoot().getContext(),
+                        product.getCategoryId()
+                ).getLabel()
+        );
         binding.price.setText(PriceFormatter.format(product.getPrice()));
         binding.getRoot().setOnClickListener(v -> listener.onClick(product));
     }

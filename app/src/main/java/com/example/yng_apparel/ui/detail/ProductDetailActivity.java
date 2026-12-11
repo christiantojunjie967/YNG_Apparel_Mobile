@@ -47,7 +47,10 @@ public class ProductDetailActivity extends ScreenActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        product = ProductRepository.getById(getIntent().getStringExtra(EXTRA_PRODUCT_ID));
+        product = ProductRepository.getById(
+                this,
+                getIntent().getStringExtra(EXTRA_PRODUCT_ID)
+        );
         if (product == null) {
             finish();
             return;
@@ -60,7 +63,9 @@ public class ProductDetailActivity extends ScreenActivity {
     private void showProduct() {
         ProductThumb.bind(product, binding.thumb, binding.thumbImage, binding.thumbPlaceholder);
         binding.name.setText(product.getName());
-        binding.category.setText(CategoryRepository.getById(product.getCategoryId()).getLabel());
+        binding.category.setText(
+                CategoryRepository.getById(this, product.getCategoryId()).getLabel()
+        );
         binding.price.setText(PriceFormatter.format(product.getPrice()));
         binding.description.setText(product.getDescription());
     }

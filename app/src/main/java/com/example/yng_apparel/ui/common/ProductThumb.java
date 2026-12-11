@@ -13,11 +13,22 @@ public final class ProductThumb {
     private ProductThumb() {}
 
     public static void bind(Product product, View box, ImageView image, View placeholder) {
-        Category category = CategoryRepository.getById(product.getCategoryId());
-        box.setBackgroundColor(ContextCompat.getColor(box.getContext(), category.getTintRes()));
+
+        Category category = CategoryRepository.getById(
+                box.getContext(),
+                product.getCategoryId()
+        );
+
+        box.setBackgroundColor(
+                ContextCompat.getColor(box.getContext(), category.getTintRes())
+        );
 
         boolean hasImage = product.getImageRes() != 0;
-        if (hasImage) image.setImageResource(product.getImageRes());
+
+        if (hasImage) {
+            image.setImageResource(product.getImageRes());
+        }
+
         image.setVisibility(hasImage ? View.VISIBLE : View.GONE);
         placeholder.setVisibility(hasImage ? View.GONE : View.VISIBLE);
     }

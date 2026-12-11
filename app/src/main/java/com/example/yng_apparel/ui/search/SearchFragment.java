@@ -118,7 +118,7 @@ public class SearchFragment extends TabFragment {
     private void render() {
         boolean hasSearched = submittedQuery != null;
         List<Product> products = hasSearched
-                ? ProductSearch.search(submittedQuery)
+                ? ProductSearch.search(requireContext(), submittedQuery)
                 : randomProducts;
 
         adapter.submitList(new ArrayList<>(products));
@@ -143,7 +143,10 @@ public class SearchFragment extends TabFragment {
     }
 
     private List<Product> shuffledProducts() {
-        List<Product> copy = new ArrayList<>(ProductRepository.getAll());
+        List<Product> copy = new ArrayList<>(
+                ProductRepository.getAll(requireContext())
+        );
+
         Collections.shuffle(copy);
         return copy;
     }
